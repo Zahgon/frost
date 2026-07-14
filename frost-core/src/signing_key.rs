@@ -1,4 +1,3 @@
-//! Schnorr signature signing keys
 
 use alloc::vec::Vec;
 
@@ -10,7 +9,6 @@ use crate::{
     Scalar, Signature, VerifyingKey,
 };
 
-/// A signing key for a Schnorr signature on a FROST [`Ciphersuite::Group`].
 #[derive(Clone, PartialEq, Eq)]
 pub struct SigningKey<C>
 where
@@ -23,62 +21,27 @@ impl<C> SigningKey<C>
 where
     C: Ciphersuite,
 {
-    /// Generate a new signing key.
-    pub fn new<R: RngCore + CryptoRng>(rng: &mut R) -> SigningKey<C> {
-        let scalar = random_nonzero::<C, R>(rng);
+    
+    pub fn new<R: RngCore + CryptoRng>(rng: &mut R) -> SigningKey<C> { panic!("STUB: not implemented") }
 
-        SigningKey { scalar }
-    }
+    pub fn deserialize(bytes: &[u8]) -> Result<SigningKey<C>, Error<C>> { panic!("STUB: not implemented") }
 
-    /// Deserialize from bytes
-    pub fn deserialize(bytes: &[u8]) -> Result<SigningKey<C>, Error<C>> {
-        Self::from_scalar(SerializableScalar::deserialize(bytes)?.0)
-    }
+    pub fn serialize(&self) -> Vec<u8> { panic!("STUB: not implemented") }
 
-    /// Serialize `SigningKey` to bytes
-    pub fn serialize(&self) -> Vec<u8> {
-        SerializableScalar::<C>(self.scalar).serialize()
-    }
+    pub fn sign<R: RngCore + CryptoRng>(&self, rng: R, message: &[u8]) -> Signature<C> { panic!("STUB: not implemented") }
 
-    /// Create a signature `msg` using this `SigningKey`.
-    pub fn sign<R: RngCore + CryptoRng>(&self, rng: R, message: &[u8]) -> Signature<C> {
-        <C>::single_sign(self, rng, message)
-    }
-
-    /// Create a signature `msg` using this `SigningKey` using the default
-    /// signing.
     #[cfg_attr(feature = "internals", visibility::make(pub))]
     pub(crate) fn default_sign<R: RngCore + CryptoRng>(
         &self,
         mut rng: R,
         message: &[u8],
-    ) -> Signature<C> {
-        let public = VerifyingKey::<C>::from(self.clone());
+    ) -> Signature<C> { panic!("STUB: not implemented") }
 
-        let (k, R) = <C>::generate_nonce(&mut rng);
-
-        // Generate Schnorr challenge
-        let c: Challenge<C> = <C>::challenge(&R, &public, message).expect("should not return error since that happens only if one of the inputs is the identity. R is not since k is nonzero. The verifying_key is not because signing keys are not allowed to be zero.");
-
-        let z = k + (c.0 * self.scalar);
-
-        Signature { R, z }
-    }
-
-    /// Creates a SigningKey from a scalar. Returns an error if the scalar is zero.
     pub fn from_scalar(
         scalar: <<<C as Ciphersuite>::Group as Group>::Field as Field>::Scalar,
-    ) -> Result<Self, Error<C>> {
-        if scalar == <<C::Group as Group>::Field as Field>::zero() {
-            return Err(Error::MalformedSigningKey);
-        }
-        Ok(Self { scalar })
-    }
+    ) -> Result<Self, Error<C>> { panic!("STUB: not implemented") }
 
-    /// Return the underlying scalar.
-    pub fn to_scalar(self) -> <<<C as Ciphersuite>::Group as Group>::Field as Field>::Scalar {
-        self.scalar
-    }
+    pub fn to_scalar(self) -> <<<C as Ciphersuite>::Group as Group>::Field as Field>::Scalar { panic!("STUB: not implemented") }
 }
 
 impl<C> ZeroizeOnDrop for SigningKey<C> where C: Ciphersuite {}
@@ -87,34 +50,26 @@ impl<C> Drop for SigningKey<C>
 where
     C: Ciphersuite,
 {
-    fn drop(&mut self) {
-        self.scalar = <<C::Group as Group>::Field as Field>::zero();
-    }
+    fn drop(&mut self) { panic!("STUB: not implemented") }
 }
 
 impl<C> core::fmt::Debug for SigningKey<C>
 where
     C: Ciphersuite,
 {
-    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result {
-        f.debug_tuple("SigningKey").field(&"<redacted>").finish()
-    }
+    fn fmt(&self, f: &mut core::fmt::Formatter<'_>) -> core::fmt::Result { panic!("STUB: not implemented") }
 }
 
 impl<C> From<&SigningKey<C>> for VerifyingKey<C>
 where
     C: Ciphersuite,
 {
-    fn from(signing_key: &SigningKey<C>) -> Self {
-        VerifyingKey::new(C::Group::generator() * signing_key.scalar)
-    }
+    fn from(signing_key: &SigningKey<C>) -> Self { panic!("STUB: not implemented") }
 }
 
 impl<C> From<SigningKey<C>> for VerifyingKey<C>
 where
     C: Ciphersuite,
 {
-    fn from(signing_key: SigningKey<C>) -> Self {
-        VerifyingKey::<C>::from(&signing_key)
-    }
+    fn from(signing_key: SigningKey<C>) -> Self { panic!("STUB: not implemented") }
 }
